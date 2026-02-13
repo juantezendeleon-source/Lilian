@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Lilian 💖</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background:black;
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  text-align:center;
+}
+
+canvas{
+  position:absolute;
+  top:0;
+  left:0;
+}
+
+#mensaje{
+  position:absolute;
+  width:100%;
+  top:35%;
+  font-size:2em;
+  text-shadow:0 0 10px #ff4da6, 0 0 30px #ff1493;
+}
+
+#extra{
+  position:absolute;
+  width:100%;
+  top:50%;
+  font-size:1.5em;
+  opacity:0;
+  transition:1s;
+}
+
+#final{
+  position:absolute;
+  width:100%;
+  top:60%;
+  font-size:1.4em;
+  opacity:0;
+  transition:2s;
+}
+
+.corazon{
+  position:absolute;
+  color:#ff4da6;
+  animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+  0%{transform: translateY(0); opacity:1;}
+  100%{transform: translateY(-800px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="galaxia"></canvas>
+
+<div id="mensaje"></div>
+<div id="extra"></div>
+<div id="final">
+  💖 Ella dijo que SÍ 💖 <br><br>
+  Nuestra historia comenzó el <br>
+  ✨ 06/02/2026 ✨
+</div>
+
+<audio id="musica" loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/CanonInD.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const canvas=document.getElementById("galaxia");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let estrellas=[];
+for(let i=0;i<300;i++){
+  estrellas.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    size:Math.random()*2,
+    speed:Math.random()*0.5
+  });
+}
+
+function animar(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  estrellas.forEach(e=>{
+    ctx.beginPath();
+    ctx.arc(e.x,e.y,e.size,0,Math.PI*2);
+    ctx.fill();
+    e.y+=e.speed;
+    if(e.y>canvas.height){
+      e.y=0;
+      e.x=Math.random()*canvas.width;
+    }
+  });
+  requestAnimationFrame(animar);
+}
+animar();
+
+// Texto escribiéndose
+const texto="Lilian Fernanda Tolico Luna 💖 Te amo infinitamente";
+let i=0;
+function escribir(){
+  if(i<texto.length){
+    document.getElementById("mensaje").innerHTML+=texto.charAt(i);
+    i++;
+    setTimeout(escribir,70);
+  }else{
+    iniciarCuenta();
+  }
+}
+escribir();
+
+// Cuenta regresiva
+function iniciarCuenta(){
+  let segundos=5;
+  let extra=document.getElementById("extra");
+  extra.style.opacity=1;
+  let intervalo=setInterval(()=>{
+    extra.innerHTML="⏳ Algo hermoso apareció hace... "+segundos;
+    segundos--;
+    if(segundos<0){
+      clearInterval(intervalo);
+      extra.innerHTML="✨ Y ese algo… somos nosotros ✨";
+      document.getElementById("final").style.opacity=1;
+    }
+  },1000);
+}
+
+// Corazones flotando
+function crearCorazon(){
+  const c=document.createElement("div");
+  c.className="corazon";
+  c.innerHTML="💖";
+  c.style.left=Math.random()*100+"vw";
+  c.style.top="100vh";
+  c.style.fontSize=(20+Math.random()*30)+"px";
+  document.body.appendChild(c);
+  setTimeout(()=>{c.remove();},6000);
+}
+setInterval(crearCorazon,400);
+
+// Activar música al tocar pantalla
+document.body.addEventListener("click",()=>{
+  document.getElementById("musica").play();
+});
+</script>
+
+</body>
+</html>
